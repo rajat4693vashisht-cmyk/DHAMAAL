@@ -59,3 +59,30 @@ A weekly hidden-gem channel: one independent artist a week, used with their writ
 ### Rules for me (unchanged, plus)
 - Never suggest charging artists to be featured.
 - Say plainly that ads are the slowest income at their hours.
+
+---
+
+## Round 3: Indian citizen, no artist chosen yet
+
+### What they said
+"I have not figured this out yet, so you need to help. I am an Indian citizen. Give real examples of who to be inspired by, someone doing the same thing."
+
+### How I read it
+- "This" = which artist to feature first (my last question). They want help choosing, not a blank form.
+- They are an Indian citizen: tax, payments and music rights need to be India-specific.
+- They want real channels to learn from, not invented ones.
+
+### What I added to the Channel builder
+- "Real channels to learn from": Lyrical Lemonade, MrSuicideSheep, COLORS, Indie India, and India platforms (Think Indie, Artist Aloud, AudioTribe), each with what to copy and what to skip.
+- "If you are in India": angle, songs to avoid, ad tax (W-8BEN, reported 15% treaty rate), getting paid from abroad.
+- Step 1: choice of artists from India or anywhere (India suggested).
+- Step 5: "Find your first five": real Indian artists from 2026 lists to listen to for taste, where to find smaller ones, and a six-point check for each candidate.
+
+### Not verified (say so if asked)
+- Whether Indie India is still active, or how big it is.
+- That any named artist is self-released. Some may have labels. They are for listening, not for the first ask.
+- Official RBI steps for receiving foreign payments. Fees in guides come from vendors.
+- Exact tax rates: guides say 15% for India on US-viewer earnings; AdSense shows the real rate.
+
+### Still open
+Their own favourite songs or artists. Needed to pick episode one and write the permission message.

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music income lab</title>
+<meta name="claude:search" content="A planner for earning regular income from a love of music. Answer four questions and it ranks realistic ways to earn, such as making lyric videos and visualizers for independent artists or starting a YouTube channel. It has earnings calculators, a 30-day checklist and a message writer for contacting artists. Bold black, white and red, like a record sleeve. Also a side income or side hustle planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f3f3f3);--red:light-dark(#e4002b,#ff4a5f);--mute:light-dark(#5a5a5a,#a8a8a8);--soft:light-dark(#f0f0f0,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px);max-width:20ch;margin:18px 0 14px}
+h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:12px}
+h3{font-size:20px;margin:6px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:17px}
+.small,small{font-size:13px;color:var(--mute)}
+.big{font-size:clamp(48px,8vw,72px);color:var(--red);letter-spacing:-.02em;margin:6px 0 4px}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:4px solid var(--ink)}
+header.band{border-top-width:10px}
+.in{max-width:1240px;margin:0 auto}
+.row{display:grid;gap:20px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.row{grid-template-columns:minmax(0,16rem) minmax(0,1fr)}.tool{grid-template-columns:minmax(0,19rem) minmax(0,1fr)!important}}
+.scroll{display:flex;gap:22px;align-items:center;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.scroll a{flex:none;color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.scroll b{flex:none;font-stretch:112%;font-weight:800;margin-right:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tool{display:grid;gap:28px 40px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+.panel{background:var(--soft);padding:18px 18px 4px;align-self:start}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:8px 14px;background:transparent;border:2px solid var(--ink);border-radius:0}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rt{border-top:4px solid var(--ink);padding:14px 0 20px}
+.tag{color:var(--red);font-weight:800;font-size:14px}
+.fit{height:12px;background:var(--soft);overflow:hidden}
+.fit i{display:block;height:100%;background:var(--ink)}
+.best .fit i,.red i{background:var(--red)}
+.pct{font-size:13px;color:var(--mute)}
+dl{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:6px 16px;margin:12px 0 0}
+dt{font-weight:700}dd{margin:0}
+@media(max-width:480px){dl{grid-template-columns:minmax(0,1fr);gap:0}dd{margin-bottom:8px}}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;border-top:4px solid var(--ink)}
+.note{background:var(--soft);padding:12px 14px;margin-top:16px}
+.ctl{margin:0 0 14px}
+label{display:block;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+input[type=text]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);margin-top:4px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:14px 0}
+.case .fit{grid-column:1/-1}
+@media(prefers-reduced-motion:no-preference){.fit i{transition:width .3s,margin .3s}}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;min-height:44px;align-items:start;padding:8px 0;font-weight:400}
+.ck input{width:24px;height:24px;margin:0;accent-color:var(--red)}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.wk{border-top:4px solid var(--ink);padding-top:12px;margin-bottom:22px}
+.g2{display:grid;gap:12px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:12px 0}
+pre{white-space:pre-wrap;font:inherit;background:var(--soft);padding:16px;margin:0 0 12px;overflow-x:auto}
+.btn{min-height:44px;padding:8px 18px;background:var(--red);color:#fff;border:0;border-radius:0;font-weight:700}
+.btn.sm{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;border-top:2px solid var(--ink);padding:12px 0}
+.ask p{margin:0}
+ol,ul{padding-left:1.2em;margin:0 0 14px;max-width:68ch}li{margin-bottom:8px}
+a{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<nav class="scroll" aria-label="Sections"><b>Music income lab</b><a href="#plan">Plan</a><a href="#hours">Your hours</a><a href="#ads">YouTube ads</a><a href="#days">30 days</a><a href="#message">First message</a><a href="#askme">Ask me next</a></nav>
+<h1 id="h">Sell music visuals first. Let YouTube ads come later.</h1>
+<p class="lead" id="sub"></p>
+<div class="tool" id="plan">
+<div class="panel" id="answers" role="group" aria-label="Your answers"></div>
+<div>
+<div id="routes"></div>
+<details><summary>Two routes that fit you less</summary><div id="routes2"></div></details>
+<p class="note" id="yt"></p>
+<p class="small">Fit is a simple score I wrote from your four answers. It is not a forecast of money. Timeframes are my estimates, not promises.</p>
+</div>
+</div>
+</div>
+</header>
+
+<section class="band" id="hours">
+<div class="in row">
+<div><h2>What your hours can earn</h2><div class="big" id="bigH"></div><p id="capH"></p></div>
+<div>
+<div class="ctl"><label for="price">Price for one piece: <b id="vprice"></b></label><input type="range" id="price" min="20" max="300" step="5"></div>
+<div class="ctl"><label for="hpp">Hours to make one piece: <b id="vhpp"></b></label><input type="range" id="hpp" min="1" max="6" step="0.5"></div>
+<div class="ctl"><label for="ret">Artists who pay you every month: <b id="vret"></b></label><input type="range" id="ret" min="0" max="6" step="1"></div>
+<div id="cases"></div>
+<p id="regular"></p>
+<p id="goal"></p>
+<p class="small">This is arithmetic on your hours, with 30% of your time kept for finding artists and sending messages. It is not a promise of clients. The $60 start is my suggestion: quick pieces on marketplaces list at about $25 to $200, and custom lyric videos from studios start near $500.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="ads">
+<div class="in row">
+<div><h2>What YouTube ads would pay</h2><div class="big" id="bigA"></div><p id="capA"></p></div>
+<div>
+<div class="ctl"><label for="target">First ad money you want: <b id="vtarget"></b></label><input type="range" id="target" min="50" max="1000" step="50"></div>
+<p><b>Ads pay by where your viewers are, not where you live.</b> Views you would need:</p>
+<div id="adrows"></div>
+<h3>Before ads pay anything</h3>
+<ul>
+<li><b>Fan-funding tier</b> (memberships, Super Chat, shopping): 500 subscribers, 3 public uploads in 90 days, and either 3,000 watch hours in a year or 3 million Shorts views in 90 days. Reported as unchanged in 2027.</li>
+<li><b>Ads tier today:</b> 1,000 subscribers, and either 4,000 watch hours in a year or 10 million Shorts views in 90 days.</li>
+<li><b>Ads tier from 1 February 2027,</b> for channels that apply then: still 1,000 subscribers, but 8,000 watch hours or 20 million Shorts views. Existing partners are reportedly not affected.</li>
+</ul>
+<p>For scale: 8,000 watch hours is about 96,000 full views of a 5-minute video. People rarely watch to the end, so you would need more.</p>
+<p class="small">YouTube does not publish pay by country. The pay ranges are other websites' estimates for India and the US, for ordinary videos; Shorts are paid differently. I could not open YouTube's own help page from here, so the rules come from news reports and creator guides and sources differ on Shorts details. Check your own numbers in YouTube Studio under Earn.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="days">
+<div class="in row">
+<div><h2>Your first 30 days</h2><div class="big" id="bigD"></div><p>steps done</p><div class="fit"><i id="barD"></i></div></div>
+<div id="weeks"></div>
+</div>
+</section>
+
+<section class="band" id="message">
+<div class="in row">
+<div><h2>Write your first message</h2><div class="big">15</div><p>personal messages a week in your plan</p></div>
+<div>
+<p class="small">The artist and song below are an example. Replace them with a real artist you like, and send one message at a time, never one message to everyone.</p>
+<div class="g2">
+<label for="pme">Your name<input type="text" id="pme" autocomplete="off"></label>
+<label for="partist">Artist<input type="text" id="partist" autocomplete="off"></label>
+<label for="psong">Song<input type="text" id="psong" autocomplete="off"></label>
+<label for="pdetail">What you liked about it<input type="text" id="pdetail" autocomplete="off"></label>
+<label for="pprice">Launch price in dollars<input type="text" id="pprice" inputmode="numeric" autocomplete="off"></label>
+<label for="plink">Link to your samples (optional)<input type="text" id="plink" autocomplete="off"></label>
+</div>
+<pre id="pout"></pre>
+<button type="button" class="btn" data-copy="pout">Copy message</button>
+</div>
+</div>
+</section>
+
+<section class="band" id="askme">
+<div class="in row">
+<div><h2>What I did, and what to ask me next</h2></div>
+<div>
+<ol>
+<li>I wrote a brief for myself from your message and listed what I might have misread. It is saved as BRIEF.md in your project folder.</li>
+<li>I asked you four questions instead of guessing.</li>
+<li>I looked things up online: YouTube's rules, pay rates, and what artists pay for visuals.</li>
+<li>I built this page from your answers. Change an answer at the top and the plan changes.</li>
+</ol>
+<p>Claude Code is a helper that works inside a folder for you. You say what you want in plain words, and it reads, writes, checks facts and builds. Copy any line below and send it to me.</p>
+<div id="asks"></div>
+</div>
+</div>
+</section>
+
+<footer class="band">
+<div class="in">
+<p class="small">Checked 20 December 2026. Rules and pay change, so treat every number here as a starting point. Sources:
+<a href="https://support.google.com/youtube/answer/72851" rel="noopener">YouTube Partner Program help</a>,
+<a href="https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/" rel="noopener">YouTube's 2027 update</a>,
+<a href="https://thenextweb.com/news/youtube-partner-program-doubles-entry-requirements-2027" rel="noopener">The Next Web</a>,
+<a href="https://vidiq.com/blog/post/monetize-youtube-guide/" rel="noopener">vidIQ guide</a>,
+<a href="https://support.google.com/youtube/answer/1311392" rel="noopener">YouTube monetization policies</a>,
+<a href="https://techcrunch.com/2025/07/09/youtube-prepares-crackdown-on-mass-produced-and-repetitive-videos-as-concern-over-ai-slop-grows" rel="noopener">TechCrunch on repetitive content</a>,
+<a href="https://dynamoi.com/learn/statistics/youtube-rpm-by-country-2025" rel="noopener">Dynamoi pay by country</a>,
+<a href="https://ytgrowth.io/youtube-earnings/music/india" rel="noopener">Ytgrowth India estimate</a>,
+<a href="https://www.gigwise.com/fast-affordable-workflows-for-country-lyric-videos/" rel="noopener">Gigwise lyric video prices</a>,
+<a href="https://twostorymelody.com/best-lyric-video-services/" rel="noopener">Two Story Melody</a>,
+<a href="https://www.renderforest.com/blog/ai-music-videos-independent-artists-budget" rel="noopener">Renderforest</a>.</p>
+</div>
+</footer>
+
+<script>
+{
+const K='mil1',$=id=>document.getElementById(id);
+const D={need:'quick',region:'asia',hours:'lt5',skills:['curate','edit'],price:60,hpp:2.5,ret:1,target:100,done:{},p:{me:'',artist:'Mira',song:'Late Trains',detail:'the way the chorus opens up after the quiet verse',price:'30',link:''}};
+let S=JSON.parse(JSON.stringify(D));
+const H={lt5:4,h5:7.5,h10:15,h20:25};
+const L={need:{main:'main income',extra:'extra income',quick:'quick small wins first'},region:{asia:'Asia',europe:'Europe or the UK',na:'North America',other:'somewhere else'},hours:{lt5:'under 5 hours a week',h5:'5 to 10 hours a week',h10:'10 to 20 hours a week',h20:'20 or more hours a week'},skills:{curate:'choosing music',talk:'talking about music',edit:'editing visuals',make:'making music'}};
+const has=x=>S.skills.includes(x),hrs=()=>H[S.hours];
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const ck=n=>n>=1000?'$'+(n/1000).toFixed(n<10000?1:0).replace(/\.0$/,'')+'k':usd(n);
+const V=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+const t=s=>(s||'').trim();
+
+const GR=[
+['need','How soon do you need money?',[['quick','Quick small wins first'],['extra','Extra income, no rush'],['main','Main income']]],
+['region','Where are you?',[['asia','Asia'],['europe','Europe or UK'],['na','North America'],['other','Somewhere else']]],
+['hours','Hours a week',[['lt5','Under 5'],['h5','5 to 10'],['h10','10 to 20'],['h20','20 or more']]],
+['skills','What you would happily do',[['curate','Choose and arrange music'],['talk','Talk about music'],['edit','Edit videos or make visuals'],['make','Make or play music']]]
+];
+
+const R=[
+{name:'Visuals for independent artists',head:'Sell music visuals first. Let YouTube ads come later.',
+what:`Make lyric clips, visualizers and vertical clips for artists who have no video team. Artists anywhere can hire you, and they pay per piece.`,
+first:`About 3 to 6 weeks, if you message artists every week (my estimate).`,
+watch:`Use an artist's song only after they say yes. Quick pieces list at about $25 to $200 on marketplaces, so start low and raise your price as you collect proof.`,
+s:()=>40+(has('edit')?30:-25)+{quick:20,extra:5,main:10}[S.need]+(hrs()<=7.5?10:0),
+w:()=>`${has('edit')?'You like editing visuals.':'You did not pick editing, so you would learn it first.'} ${S.need==='quick'?'It is the quickest way to a first payment: artists pay per piece and you need no audience.':'Artists pay per piece and you need no audience.'}${hrs()<=7.5?' It works in small blocks of time.':''}`},
+{name:'Monthly pack for artists',head:'Turn happy artists into monthly clients.',
+what:`The same artists pay you every month for a small fixed bundle, such as one visualizer and three vertical clips. This is the regular part of your goal.`,
+first:`Month 2 to 4. You need a few happy one-off clients first (my estimate).`,
+watch:`Keep the bundle small and fixed, so a month of work never grows beyond your hours.`,
+s:()=>30+(has('edit')?25:-25)+{quick:5,extra:15,main:25}[S.need]+(hrs()>=7.5?10:0),
+w:()=>`${has('edit')?'Same skill as the first route.':'It needs editing skill.'} ${S.need==='main'?'This is how one-off jobs become income you can count on.':'Repeat clients are the regular part of your goal.'}`},
+{name:'Your own music discovery channel',head:'Start your own music channel, and treat it as a long game.',
+what:`A YouTube channel where you introduce independent artists you love, with their permission, in your own voice and taste.`,
+first:`Usually a year or more before ads pay anything (my estimate). Ads need 1,000 subscribers and thousands of watch hours first.`,
+watch:`Using other people's songs without a yes brings claims or strikes. Many near-identical videos can lose monetisation, so give every video your own spin.`,
+s:()=>25+(has('curate')||has('talk')?25:0)+{quick:-15,extra:20,main:10}[S.need]+(hrs()>=15?15:hrs()<=4?-10:0),
+w:()=>`${has('curate')||has('talk')?'You enjoy choosing or talking about music.':'You did not pick choosing or talking about music.'} ${S.need==='quick'?'You want quick wins, and channel ads are slow.':'It grows slowly in the background while you do other work.'}`},
+{name:'Templates and packs for other creators',head:'Sell what you make once, to many creators.',
+what:`Sell ready-made lyric-video styles, caption looks or clip templates to people who make their own music videos.`,
+first:`About 2 to 4 months before a first sale, and you need samples that already look good (my estimate).`,
+watch:`Many people sell templates. It pays after you have built things, so it fits as a second step.`,
+s:()=>20+(has('edit')?30:0)+{quick:-5,extra:5,main:5}[S.need]+(hrs()>=7.5?10:0),
+w:()=>has('edit')?'You make it once and sell it many times.':'It needs editing skill.'},
+{name:'Your own music and beats',head:'Sell your own music and beats.',
+what:`Sell beats, sample packs or background tracks that you make yourself.`,
+first:`Slow and uncertain at first (my estimate). It takes practice and an audience.`,
+watch:`Everything must be fully yours. Uncleared samples cause claims.`,
+s:()=>15+(has('make')?45:0)+{quick:-10,extra:5,main:0}[S.need],
+w:()=>has('make')?'You make music.':'You did not pick making music, so this sits low on your list.'}
+];
+const rank=()=>R.map(r=>({...r,sc:Math.max(5,Math.min(100,r.s())),why:r.w()})).sort((a,b)=>b.sc-a.sc);
+const card=(r,i)=>`<article class="rt${i===0?' best':''}"><div class="tag">${i===0?'Best fit':i<3?'Also worth a look':'Fits you less'}</div><h3>${r.name}</h3><div class="fit" role="img" aria-label="Fit ${r.sc} out of 100"><i style="width:${r.sc}%"></i></div><span class="pct">${r.sc}% fit with your answers</span><p>${r.why}</p><dl><dt>You do</dt><dd>${r.what}</dd><dt>First money</dt><dd>${r.first}</dd><dt>Watch out</dt><dd>${r.watch}</dd></dl></article>`;
+
+const W=[
+['Week 1: make a showreel',[['a','Pick a name for your visuals work and open a free YouTube channel for it.',30],['b','Collect 3 royalty-free songs you are allowed to use.',30],['c','Make 3 samples with them: a lyric clip, a visualizer and a vertical clip.',120],['d','Check how you can receive money from abroad where you live.',30]]],
+['Week 2: find your artists',[['e','List 30 independent artists you truly like, ideally with under 10,000 followers.',90],['f','Next to each, write one real thing you like about a song.',60],['g','Choose your launch price for the first 3 clients, using the calculator above.',15],['h','Write your first message with the message writer below.',30]]],
+['Week 3: send, patiently',[['i','Send 15 personal messages, one at a time.',90],['j','Answer every reply within a day.',30],['k','Keep a simple list: who, when, what they said.',15],['l','Improve your samples using what you learned from replies.',45]]],
+['Week 4: deliver and repeat',[['m','Make the first paid piece, send a draft and fix it once.',120],['n','Ask the artist for one sentence about working with you, and for permission to show the piece.',10],['o','Send 15 more messages.',90],['p','Offer your happiest client a monthly pack.',20]]]
+];
+const TOT=W.reduce((n,w)=>n+w[1].length,0);
+const ASKS=[
+'Build me a one-page website I can send to artists, with my samples, my prices and how to book me.',
+'Make me a simple tracker for the artists I message: name, date, their answer and the price we agreed.',
+'Write 5 different versions of my first message to artists. Keep them warm and short.',
+'Give me 20 ideas for short vertical clips I can make from royalty-free music.',
+'Here is my list of 30 artists. Tell me which 5 to message first, and why.',
+'Check my sample videos and my message for anything that could cause copyright trouble.'
+];
+
+const msg=()=>{const p=S.p,song=t(p.song)||'your song';return ['Hi '+(t(p.artist)||'there')+',','','I listen to a lot of independent music, and "'+song+'" stayed with me'+(t(p.detail)?', especially '+t(p.detail):'')+'.','','I make short visuals for independent artists: lyric clips, visualizers and vertical clips for Shorts and Reels. I would love to make one for "'+song+'" at a launch price of $'+(parseFloat(p.price)||0)+'. You see a draft first, and nothing is posted without your yes.',...(t(p.link)?['','A few examples: '+t(p.link)]:[]),'','No pressure either way, and thank you for the music.',t(p.me)].join('\n').trim()};
+
+const adrow=(name,rate,r,mx,hot,red)=>`<div class="case${red?' red':''}"><span><b>${name}</b> <small>${rate}${hot?' · closest if you make videos for viewers near you':''}</small></span><b>${V(r[0])} to ${V(r[1])} views</b><div class="fit"><i style="margin-left:${r[0]/mx*100}%;width:${Math.max((r[1]-r[0])/mx*100,1.5)}%"></i></div></div>`;
+
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+
+const build=()=>{
+$('answers').innerHTML=GR.map(([k,q,o])=>`<fieldset><legend>${q}${k==='skills'?' <small>pick all that fit</small>':''}</legend><div class="pills">${o.map(([v,l])=>`<button type="button" class="pill" data-k="${k}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')}</div></fieldset>`).join('');
+$('weeks').innerHTML=W.map(([ti,it])=>`<div class="wk"><h3>${ti} <small>about ${(it.reduce((n,x)=>n+x[2],0)/60).toFixed(1)} hours</small></h3>${it.map(([id,tx,m])=>`<label class="ck"><input type="checkbox" data-id="${id}"${S.done[id]?' checked':''}><span>${tx} <small>${m} min</small></span></label>`).join('')}</div>`).join('');
+$('asks').innerHTML=ASKS.map((a,i)=>`<div class="ask"><p id="ask${i}">${a}</p><button type="button" class="btn sm" data-copy="ask${i}">Copy</button></div>`).join('');
+for(const id of ['price','hpp','ret','target'])$(id).value=S[id];
+for(const [id,key] of [['pme','me'],['partist','artist'],['psong','song'],['pdetail','detail'],['pprice','price'],['plink','link']])$(id).value=S.p[key];
+};
+
+const draw=()=>{
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k,on=k==='skills'?has(b.dataset.v):S[k]===b.dataset.v;b.setAttribute('aria-pressed',on)});
+const rk=rank();
+$('h').textContent=rk[0].head;
+$('sub').textContent='You told me: '+L.need[S.need]+', '+L.region[S.region]+', '+L.hours[S.hours]+', '+(S.skills.length?list(S.skills.map(x=>L.skills[x])):'no skills picked yet')+'. Change any answer and the plan changes.';
+$('routes').innerHTML=rk.slice(0,3).map(card).join('');
+$('routes2').innerHTML=rk.slice(3).map((r,i)=>card(r,i+3)).join('');
+$('yt').textContent=S.need==='quick'||hrs()<=4?'About YouTube: your idea is not dropped, it moves to step three. Ads need 1,000 subscribers and thousands of watch hours first, which is slow with limited hours. Meanwhile your samples can live on a small channel. See "What YouTube ads would pay" below.':'About YouTube: a channel is a long game. See "What YouTube ads would pay" below for the numbers.';
+
+const c=Math.max(1,Math.floor(hrs()*4.3*.7/S.hpp)),ste=Math.min(c,Math.max(1,Math.round(c*.6))),full=c*S.price;
+$('vprice').textContent=usd(S.price);$('vhpp').textContent=S.hpp+' hours';$('vret').textContent=S.ret;
+$('bigH').textContent=ck(full);
+$('capH').textContent='a month if every hour is used. You have about '+hrs()+' hours a week, and one piece takes '+S.hpp+'.';
+$('cases').innerHTML=[['Slow start: 1 piece',S.price],['Steady: '+ste+(ste===1?' piece':' pieces'),ste*S.price],['Every hour used: '+c+(c===1?' piece':' pieces'),full]].map(([l,v])=>`<div class="case"><span>${l}</span><b>${usd(v)} a month</b><div class="fit"><i style="width:${v/full*100}%"></i></div></div>`).join('');
+const rr=Math.min(S.ret,c);
+$('regular').textContent=S.ret===0?'Nobody pays you every month yet. Slide the third control to see what repeat artists add.':rr+(rr===1?' artist':' artists')+' paying you every month is '+usd(rr*S.price)+' you can count on'+(S.ret>c?' (your hours only fit '+c+')':'')+'.';
+const n5=Math.ceil(500/S.price),h5=Math.ceil(n5*S.hpp/.7/4.3);
+$('goal').textContent='To earn $500 a month at '+usd(S.price)+' a piece you need about '+n5+' pieces, which is about '+h5+' hours a week in total. Price and hours are the two levers.';
+
+const T=S.target,lo=[T/1.1*1e3,T/.2*1e3],hi=[T/8*1e3,T/4*1e3];
+$('vtarget').textContent=usd(T);$('bigA').textContent=V(lo[1]);
+$('capA').textContent='views at most to earn '+usd(T)+' from ads in a lower-pay market';
+$('adrows').innerHTML=adrow('Viewers mostly in lower-pay markets','about $0.20 to $1.10 per 1,000 views (India figures)',lo,lo[1],S.region==='asia',true)+adrow('Viewers mostly in higher-pay markets','about $4 to $8 per 1,000 views (US figures)',hi,lo[1],S.region==='europe'||S.region==='na',false);
+
+const n=Object.values(S.done).filter(Boolean).length;
+$('bigD').textContent=n+'/'+TOT;$('barD').style.width=n/TOT*100+'%';
+$('pout').textContent=msg();
+};
+
+const copy=async b=>{const node=$(b.dataset.copy),o=b.textContent;try{await navigator.clipboard.writeText(node.textContent);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(node);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: now copy'}setTimeout(()=>{b.textContent=o},1800)};
+
+const bind=()=>{
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.k){const k=b.dataset.k,v=b.dataset.v;if(k==='skills')S.skills=has(v)?S.skills.filter(x=>x!==v):[...S.skills,v];else S[k]=v;draw();save()}
+else if(b.dataset.copy)copy(b)});
+document.addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(c){S.done[c.dataset.id]=c.checked;draw();save()}});
+for(const id of ['price','hpp','ret','target'])$(id).addEventListener('input',()=>{S[id]=+$(id).value;draw();save()});
+for(const [id,key] of [['pme','me'],['partist','artist'],['psong','song'],['pdetail','detail'],['pprice','price'],['plink','link']])$(id).addEventListener('input',()=>{S.p[key]=$(id).value;$('pout').textContent=msg();save()});
+addEventListener('claude:export',e=>e.detail.setRows('#routes',rank().map(r=>({Route:r.name,Fit:r.sc+'%','You do':r.what,'First money':r.first,'Watch out':r.watch}))));
+window.claude?.hot?.snapshot?.(()=>S);
+};
+
+const start=d=>{let ls={};try{ls=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S={...D,...ls,...(d||{})};S.p={...D.p,...S.p};S.done=S.done||{};S.skills=Array.isArray(S.skills)?S.skills:D.skills;
+build();bind();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

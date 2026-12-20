@@ -86,3 +86,32 @@ A weekly hidden-gem channel: one independent artist a week, used with their writ
 
 ### Still open
 Their own favourite songs or artists. Needed to pick episode one and write the permission message.
+
+---
+
+## Round 4: "You choose the first artist for me"
+
+### What I chose
+Viepsa (Viepsa Arora), New Delhi. Song: "Turbulence".
+
+### Why
+- Works in both lanes: Rolling Stone India covered "Turbulence" as hip-hop, Indian percussion, pop and R&B.
+- Active: Homegrown feature on 9 July 2026; "Turbulence" covered June 2025.
+- Homegrown calls her a rising independent singer-songwriter.
+- Other songs ruled out: newest single has a swear word in its title; "Aane Do" and "Bekadran" are collaborations.
+
+### Backups (in the page, one tap)
+- Huyana, "Can't Fall / Won't Fall" (June 2023; nothing newer found).
+- Tanmaya Kapoor, "Scorpio Moon" (release date and owner not found).
+- Ruled out: Shevya Awasthi (US-based, last release found 2023), Gini and Naam Sujal (looked too established), STEVIE (around 2019).
+
+### Not verified
+- Who owns "Turbulence" (self-released or label), her follower count, whether the song has a featured artist, her contact details.
+- I can't see streaming pages from here, so the five-minute check in the page is the safeguard.
+
+### Rules kept
+- Nothing is sent to any artist. The user sends the message, after listening and adding one real line.
+- No guessed contact details or social handles.
+
+### Still open
+- The user's own reaction to the song, and the result of the five-minute check.

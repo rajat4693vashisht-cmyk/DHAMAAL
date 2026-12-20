@@ -35,3 +35,27 @@ One page, "Music income lab":
 - Plain words. Explain any unavoidable term in one line.
 - Mark facts that change (YouTube rules, pay rates) as "check current rules".
 - Don't publish or send anything outside without being asked.
+
+---
+
+## Round 2: a YouTube channel, step by step
+
+### What they asked
+"Build an idea that best fits and works for YouTube's creator need, and help me step by step from an idea based on my interest to monetising it."
+
+### How I read it (check this)
+- "Works for YouTube's creator need" = an idea that fits what YouTube allows and rewards, and can reach monetisation. If they meant a product that serves other YouTubers, change course.
+- Their taste (their answers): indie / pop / singer-songwriter and hip-hop / R&B. Videos in English for viewers worldwide. Faceless. Under 5 hours a week. Wants quick small wins first.
+
+### The idea I chose
+A weekly hidden-gem channel: one independent artist a week, used with their written permission, with a new visual made for the song. It pays first through visuals sold to featured artists, then fan funding, then ads.
+
+### Facts I found that changed the plan
+- Permission is separate from claims. An artist's distributor may need to add the channel to a YouTube allow list, or a claim can still hit the video. Allow-listing means the artist gives up claim money from that channel.
+- Shorts ad revenue share reportedly needs 10 million Shorts views in 90 days from 1 February 2027. Shorts are for being found, not for being paid.
+- Creators outside the US need to file US tax info in AdSense (W-8BEN), or more can be withheld. Sources differ on the exact rates.
+- Ads pay by where viewers live. English titles can reach higher-pay markets.
+
+### Rules for me (unchanged, plus)
+- Never suggest charging artists to be featured.
+- Say plainly that ads are the slowest income at their hours.

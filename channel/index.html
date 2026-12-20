@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Channel builder</title>
+<meta name="claude:search" content="A step-by-step builder for a weekly music-discovery YouTube channel, from picking your lane to getting paid. Eight steps with a live channel preview, a permission message for artists, a title and description writer, a first-five-episodes tracker, a road-to-monetisation tracker and an ad-income calculator. Bold black, white and red, like a record sleeve. Also a creator planner or channel launch checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f3f3f3);--red:light-dark(#e4002b,#ff4a5f);--mute:light-dark(#5a5a5a,#a8a8a8);--soft:light-dark(#f0f0f0,#1c1c1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,52px);max-width:18ch;margin:18px 0 14px}
+h2{font-size:clamp(24px,3.4vw,32px);margin:4px 0 12px}
+h3{font-size:19px;margin:18px 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:17px}
+.small,small{font-size:13px;color:var(--mute)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));border-top:4px solid var(--ink)}
+header.band{border-top-width:10px}
+.in{max-width:1240px;margin:0 auto}
+.scroll{display:flex;gap:20px;align-items:center;overflow-x:auto;white-space:nowrap;padding-bottom:4px}
+.scroll a{flex:none;color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.scroll b{flex:none;font-stretch:112%;font-weight:800;margin-right:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{display:grid;gap:28px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,21rem) minmax(0,1fr)}.side{position:sticky;top:16px}}
+.side{align-self:start}
+.pv{border:2px solid var(--ink)}
+.ban{background:var(--red);color:#fff;padding:26px 16px;font-stretch:112%;font-weight:800;font-size:24px;line-height:1.05;overflow-wrap:anywhere}
+.who{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 16px 4px;align-items:center}
+.av{width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px}
+.pp{padding:0 16px;margin:8px 0 12px;font-size:15px}
+.tabs{display:flex;gap:16px;padding:8px 16px;font-weight:600;font-size:14px;border-block:2px solid var(--ink)}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 16px}
+.th{aspect-ratio:16/9;background:var(--soft);padding:8px;font-size:13px;font-weight:700;line-height:1.2;display:flex;align-items:flex-end;overflow:hidden}
+.prog{margin-top:18px}
+.fit{height:12px;background:var(--soft);overflow:hidden}
+.fit i{display:block;height:100%;background:var(--ink)}
+.red i{background:var(--red)}
+@media(prefers-reduced-motion:no-preference){.fit i{transition:width .3s,margin .3s}}
+.step{border-top:4px solid var(--ink);padding:16px 0 28px}
+.meta{color:var(--red);font-weight:800;font-size:14px}
+.cols{display:grid;gap:8px 32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))}
+ol,ul{padding-left:1.2em;margin:0 0 14px;max-width:68ch}li{margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.pill{min-height:44px;padding:8px 14px;background:transparent;border:2px solid var(--ink);border-radius:0}
+.pill[aria-pressed=true],.pill[data-s="2"],.pill[data-s="3"]{background:var(--ink);color:var(--bg)}
+label{display:block;font-weight:600}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+fieldset{border:0;padding:0;margin:0 0 6px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+input[type=text],input[type=number]{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:2px solid var(--ink);border-radius:0;background:var(--bg);color:var(--ink);margin-top:4px}
+.g2{display:grid;gap:12px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:12px 0}
+.ctl{margin:0 0 14px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:14px 0}
+.case .fit{grid-column:1/-1}
+.mrow{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:4px 12px;align-items:center;margin:12px 0}
+@media(max-width:520px){.mrow{grid-template-columns:minmax(0,1fr)}}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:-4px}
+.ck{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;min-height:44px;align-items:start;padding:8px 0;font-weight:400}
+.ck input{width:24px;height:24px;margin:0;accent-color:var(--red)}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.dn{border-top:2px solid var(--ink);margin-top:18px;padding-top:6px}
+.dn span{font-weight:700}
+.dn input:checked+span{text-decoration:none;color:var(--red)}
+pre{white-space:pre-wrap;font:inherit;background:var(--soft);padding:16px;margin:0 0 12px;overflow-x:auto}
+.btn{min-height:44px;padding:8px 18px;background:var(--red);color:#fff;border:0;border-radius:0;font-weight:700}
+.btn.sm{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;border-top:2px solid var(--ink);padding:10px 0}
+.ask p{margin:0}
+.hand{background:var(--soft);padding:12px 16px;margin-top:18px}
+.hand .ask{border-top:0;padding:4px 0 0}
+.tip{background:var(--soft);padding:12px 16px;margin:14px 0}
+.fv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,11rem);gap:8px;margin-bottom:8px}
+.big{font-size:clamp(32px,5vw,44px);color:var(--red);letter-spacing:-.01em}
+a{color:var(--red);font-weight:600}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<nav class="scroll" aria-label="Sections"><b>Channel builder</b><a href="#why">Why it fits</a><a href="#s1">1 Lane</a><a href="#s2">2 Name</a><a href="#s3">3 Format</a><a href="#s4">4 Permission</a><a href="#s5">5 Episodes</a><a href="#s6">6 Setup</a><a href="#s7">7 Grow</a><a href="#s8">8 Get paid</a></nav>
+<h1 id="h"></h1>
+<p class="lead" id="sub"></p>
+</div>
+</header>
+
+<main class="band">
+<div class="in wrap">
+
+<aside class="side">
+<div class="pv" role="img" aria-label="Preview of your channel">
+<div class="ban" id="pban"></div>
+<div class="who"><div class="av" id="pav"></div><div><b id="pname"></b><div class="small" id="phandle"></div></div></div>
+<p class="pp" id="ppromise"></p>
+<div class="small" style="padding:0 16px 10px" id="pstat"></div>
+<div class="tabs"><span>Home</span><span>Videos</span><span>Shorts</span><span>About</span></div>
+<div class="vids"><div class="th" id="th1"></div><div class="th">Next week: your next gem</div></div>
+</div>
+<p class="small" style="margin-top:8px">Preview of your channel. It changes as you work. Example text, not live on YouTube.</p>
+<div class="prog">
+<b id="prog"></b>
+<div class="fit red" style="margin:6px 0"><i id="progbar"></i></div>
+<div id="next"></div>
+</div>
+</aside>
+
+<div>
+
+<section class="step" id="why" style="border-top:0;padding-top:0">
+<h2>Why this idea fits YouTube</h2>
+<div class="cols">
+<div>
+<h3>What works for you</h3>
+<ul>
+<li><b>It is your own work.</b> Your picks, your visuals, your words on screen. YouTube's rules for earning ask for original videos, not reused ones.</li>
+<li><b>The music is used with permission.</b> No claims taking your earnings, no strikes putting the channel at risk.</li>
+<li><b>It is a series.</b> One recipe every week, so viewers know what they get. This is common creator advice, not a YouTube rule.</li>
+<li><b>Artists bring their fans.</b> Every artist you feature can share the video. That is free reach.</li>
+<li><b>It does not depend on ads.</b> Artists can pay you for visuals long before YouTube pays you anything.</li>
+</ul>
+</div>
+<div>
+<h3>What would break it</h3>
+<ul>
+<li><b>A song without a written yes.</b> A claim can block the video or send its earnings to the rights holder.</li>
+<li><b>One template, only the song swapped.</b> YouTube can remove ads from a channel full of near-identical videos. Make every visual new.</li>
+<li><b>Buying subscribers, or charging artists to be featured.</b> The first breaks YouTube's rules. The second ends trust.</li>
+<li><b>Counting on Shorts for money.</b> From 1 February 2027, Google's Shorts page says a share of Shorts ad revenue needs 10 million Shorts views in 90 days. Use Shorts to be found, not to be paid.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="step" id="s1">
+<div class="meta">Step 1 of 8 · about 10 minutes</div>
+<h2>Pick your lane</h2>
+<p>A lane is the kind of music your channel is known for. A narrow lane is easier for viewers to remember, and easier for you to find artists for. You told me you love indie, pop and singer-songwriter music, and hip-hop and R&amp;B, so those are chosen. Keep both, or tap one off.</p>
+<fieldset><legend>Music <small>pick all that fit</small></legend><div class="pills" id="gpills"></div></fieldset>
+<fieldset><legend>Language and viewers</legend><div class="pills" id="lpills"></div></fieldset>
+<p><b id="lane"></b></p>
+<p class="small" id="lnote"></p>
+<div data-ask="0"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="1"><span>I finished this step</span></label>
+</section>
+
+<section class="step" id="s2">
+<div class="meta">Step 2 of 8 · about 15 minutes</div>
+<h2>Name it and make one promise</h2>
+<p>In five seconds a viewer should know what they get. Choose a name that is easy to say and spell from hearing it, then keep one promise.</p>
+<fieldset><legend>Name ideas</legend><div class="pills" id="names"></div></fieldset>
+<div class="g2">
+<label for="name">Or type your own<input type="text" id="name" autocomplete="off" maxlength="40"></label>
+<div><b>Handle idea</b><div id="handle" style="margin-top:10px"></div></div>
+</div>
+<label for="promise">Your promise, in one line<input type="text" id="promise" autocomplete="off"></label>
+<p style="margin-top:8px"><button type="button" class="pill" id="prreset">Write it again from my lane</button></p>
+<p class="small">I did not check whether these names or handles are taken. Search YouTube for each one before you commit.</p>
+<div data-ask="1"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="2"><span>I finished this step</span></label>
+</section>
+
+<section class="step" id="s3">
+<div class="meta">Step 3 of 8 · about 15 minutes</div>
+<h2>Design the weekly format</h2>
+<p>Viewers come back to things they recognise. Use the same recipe every week, but make every visual new, because YouTube can remove ads from channels full of near-identical videos.</p>
+<ul>
+<li><b>One long video, 2 to 4 minutes.</b> The full song, your new visual, and the artist's name and links on screen at the start and end.</li>
+<li><b>Two Shorts, under 60 seconds.</b> The best 20 to 40 seconds with one hook word on screen. Keep them under a minute: Shorts over a minute that contain claimed music are blocked from earning.</li>
+<li><b>One pinned comment</b> with the artist's links.</li>
+</ul>
+<h3>Where your week goes</h3>
+<div id="tb"></div>
+<div class="ctl"><label for="have">Hours a week you have: <b id="vhave"></b></label><input type="range" id="have" min="2" max="10" step="0.5"></div>
+<p id="tmsg"></p>
+<div data-ask="2"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="3"><span>I finished this step</span></label>
+</section>
+
+<section class="step" id="s4">
+<div class="meta">Step 4 of 8 · about 30 minutes for each artist</div>
+<h2>Get a written yes</h2>
+<p>This step keeps the channel safe. YouTube says that if your video includes someone else's copyrighted music, you generally need permission first, and YouTube cannot grant it for you.</p>
+<div class="tip"><b>One more catch.</b> Even with a yes, YouTube's automatic system (Content ID) can still place a claim on your video. The artist's distributor or label can add your channel to an allow list to stop that. Allow-listing means the artist gives up claim money from your channel, so say it plainly and let them decide. Never charge an artist to be featured.</div>
+<h3>The artist you are asking</h3>
+<p class="small">The artist and song are an example. Replace them with a real artist you like.</p>
+<div class="g2">
+<label for="partist">Artist<input type="text" id="partist" autocomplete="off"></label>
+<label for="psong">Song<input type="text" id="psong" autocomplete="off"></label>
+<label for="pme">Your name<input type="text" id="pme" autocomplete="off"></label>
+<label for="plink">Link to your work (optional)<input type="text" id="plink" autocomplete="off"></label>
+</div>
+<pre id="pout"></pre>
+<button type="button" class="btn" data-copy="pout">Copy message</button>
+<h3>Get all of this in writing</h3>
+<p class="small">A message you can screenshot is enough.</p>
+<div id="permck"></div>
+<div data-ask="3"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="4"><span>I finished this step</span></label>
+</section>
+
+<section class="step" id="s5">
+<div class="meta">Step 5 of 8 · about 4 hours for each episode at first</div>
+<h2>Make your first five episodes</h2>
+<p>Make five before you judge anything. Each one is a new artist, a new visual and the same recipe. Tap a status to move an artist along.</p>
+<div id="five"></div>
+<h3>Titles for the artist in step 4</h3>
+<fieldset><legend>This artist's music</legend><div class="pills" id="epills"></div></fieldset>
+<div id="titles"></div>
+<p class="small">Titles show best under about 70 characters. Write them in your own language if you chose that in step 1.</p>
+<h3>Description</h3>
+<pre id="desc"></pre>
+<button type="button" class="btn" data-copy="desc">Copy description</button>
+<h3>Hooks for the Shorts</h3>
+<div id="hooks"></div>
+<h3>Thumbnail rules</h3>
+<ul>
+<li>Three words at most, large, on a flat bright colour.</li>
+<li>The song name or a hook, with the artist's name small. No face needed.</li>
+<li>Same look every week, so a viewer spots your videos in a list. These are common creator tips.</li>
+</ul>
+<div data-ask="4"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="5"><span>I finished this step</span></label>
+</section>
+
+<section class="step" id="s6">
+<div class="meta">Step 6 of 8 · about 30 minutes</div>
+<h2>Set up the channel</h2>
+<p>Do this once. Publish your first three episodes before you tell anyone about the channel.</p>
+<div id="setupck"></div>
+<div data-ask="5"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="6"><span>I finished this step</span></label>
+</section>
+
+<section class="step" id="s7">
+<div class="meta">Step 7 of 8 · about 10 minutes every week</div>
+<h2>Grow, and track the road to money</h2>
+<p>Every Friday, write down three numbers from YouTube Studio: subscribers, watch hours for the last 12 months, and average view duration. Then change one thing.</p>
+<ul>
+<li>Few people click? Change the title and the thumbnail.</li>
+<li>People leave in the first 30 seconds? Shorten the start.</li>
+<li>Viewers like it but do not subscribe? Say it once, at the end of the song.</li>
+</ul>
+<p class="small">These are common creator tips, not YouTube rules.</p>
+<h3>Where you are, and your monthly pace</h3>
+<p class="small">The pace below is an example, not a forecast. Replace it with your real numbers after two months.</p>
+<div class="g2">
+<label for="subs">Subscribers now<input type="number" id="subs" min="0" step="1" inputmode="numeric"></label>
+<label for="wh">Watch hours, last 12 months<input type="number" id="wh" min="0" step="1" inputmode="numeric"></label>
+<label for="dsubs">New subscribers a month<input type="number" id="dsubs" min="0" step="1" inputmode="numeric"></label>
+<label for="dhrs">New watch hours a month<input type="number" id="dhrs" min="0" step="1" inputmode="numeric"></label>
+</div>
+<p id="conv" class="small"></p>
+<div id="tiers"></div>
+<p class="small">Fan funding also needs 3 public uploads in the last 90 days. The 1 February 2027 rule is as reported by several news sites. Check YouTube Studio for your own numbers.</p>
+<div data-ask="6"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="7"><span>I finished this step</span></label>
+</section>
+
+<section class="step" id="s8">
+<div class="meta">Step 8 of 8 · ongoing</div>
+<h2>Get paid</h2>
+<p>Four ways to earn, in the order they usually arrive. The first two do not need YouTube's permission at all.</p>
+<div id="mmap"></div>
+<div class="axis"><span>now</span><span>1 year</span><span>2 years</span><span>3 years</span><span>4 years</span></div>
+<p class="small">Visuals from month 1 and monthly packs from month 3 are my estimates. Fan funding and ads come from your pace in step 7: ads use the 1 February 2027 rule.</p>
+<ul>
+<li><b>Visuals for featured artists.</b> After an episode goes live, offer the artist a paid visual for their next release. Keep featuring free and selling separate, so your picks stay honest.</li>
+<li><b>Monthly packs.</b> The same artists pay every month for a small fixed bundle. This is your regular income.</li>
+<li><b>Fan funding.</b> Memberships, Super Chat and shopping, once you reach the lower tier.</li>
+<li><b>Ads.</b> The slowest, and small at first. See below.</li>
+</ul>
+<h3>What ads could add</h3>
+<div class="ctl"><label for="views">Views a month: <b id="vviews"></b></label><input type="range" id="views" min="1000" max="200000" step="1000"></div>
+<div class="ctl"><label for="share">Share of viewers in higher-pay markets: <b id="vshare"></b></label><input type="range" id="share" min="0" max="100" step="5"></div>
+<div class="big" id="adout"></div>
+<p id="adgoal"></p>
+<p class="small">Estimates only: about $0.20 to $1.10 per 1,000 views in lower-pay markets (India figures) and $4 to $8 in higher-pay ones (US figures), from other websites. Example numbers, not a forecast.</p>
+<h3>Payments and tax</h3>
+<div id="payck"></div>
+<p class="small">Sources differ on exact tax rates. Google's own page says an individual without valid US tax info can have 24% withheld, and that with the form the rate is 0% to 30% on US-viewer earnings, depending on your country's tax treaty. Check Manage tax info in AdSense.</p>
+<div data-ask="7"></div>
+<label class="ck dn"><input type="checkbox" data-g="steps" data-id="8"><span>I finished this step</span></label>
+</section>
+
+</div>
+</div>
+</main>
+
+<footer class="band">
+<div class="in">
+<p class="small">Checked 20 December 2026. Rules and pay change, so treat every number here as a starting point. Sources:
+<a href="https://support.google.com/youtube/answer/6070344" rel="noopener">YouTube: exempt channels from Content ID claims</a>,
+<a href="https://support.google.com/youtube/answer/6013276" rel="noopener">YouTube: Content ID claims</a>,
+<a href="https://routenote.com/radar/youtube-content-id-allowlisting-explained/" rel="noopener">RouteNote on allow-listing</a>,
+<a href="https://support.google.com/youtube/answer/12504220" rel="noopener">YouTube Shorts monetization policies</a>,
+<a href="https://support.google.com/youtube/answer/72851" rel="noopener">YouTube Partner Program help</a>,
+<a href="https://thenextweb.com/news/youtube-partner-program-doubles-entry-requirements-2027" rel="noopener">The Next Web on the 2027 change</a>,
+<a href="https://support.google.com/youtube/answer/1311392" rel="noopener">YouTube monetization policies</a>,
+<a href="https://support.google.com/youtube/answer/10391362" rel="noopener">YouTube: US tax requirements</a>,
+<a href="https://vidiq.com/blog/post/non-u-s-creators-24-percent-tax-youtube-revenue/" rel="noopener">vidIQ on W-8BEN</a>,
+<a href="https://air.io/en/monetization/youtube-tax-info-w-8ben" rel="noopener">Air.io on tax info</a>,
+<a href="https://dynamoi.com/learn/statistics/youtube-rpm-by-country-2025" rel="noopener">Dynamoi pay by country</a>,
+<a href="https://ytgrowth.io/youtube-earnings/music/india" rel="noopener">Ytgrowth India estimate</a>.</p>
+</div>
+</footer>
+
+<script>
+{
+const K='cb1',$=id=>document.getElementById(id);
+const D={genres:['indie','hiphop'],lang:'en',name:'Second Listen',promise:'',pEdited:false,have:4,
+ep:{artist:'Mira',song:'Late Trains',genre:'indie',me:'',link:''},
+five:[{a:'Mira',s:0},{a:'',s:0},{a:'',s:0},{a:'',s:0},{a:'',s:0}],
+steps:{},perm:{},setup:{},pay:{},subs:0,wh:0,dsubs:80,dhrs:200,views:20000,share:40};
+let S=JSON.parse(JSON.stringify(D));
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-US'),usd=n=>'$'+fmt(n),t=s=>(s||'').trim();
+const V=n=>n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'k':String(Math.round(n));
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const get=p=>p.split('.').reduce((o,k)=>o[k],S);
+const set=(p,v)=>{const ks=p.split('.'),l=ks.pop();ks.reduce((o,k)=>o[k],S)[l]=v};
+
+const GEN={indie:['Indie, pop and singer-songwriter','indie'],hiphop:['Hip-hop and R&B','hip-hop'],electronic:['Electronic, lo-fi and chill','electronic'],rock:['Rock, metal and alternative','rock']};
+const LANG={en:['English, for viewers worldwide','English-speaking viewers worldwide','English titles can reach viewers in the markets where advertisers pay most, and you can feature artists from anywhere.'],
+local:['My own language, for viewers near me','viewers near you, in your own language','Less competition and a smaller, more local audience. Ad rates follow where viewers live.'],
+visual:['Mostly music and visuals, few words','viewers anywhere, with short captions only','Captions only keep the channel open to everyone, but titles and descriptions still need words to be found.']};
+const NAMES=['Second Listen','Hidden Verse','Low Light Club','Unheard Weekly','New Voice Weekly','Front Row Strangers'];
+const ST=['Not asked yet','Asked','Yes in writing','Published'];
+const TB=[['Find and shortlist the next artists',20],['Ask permission and keep notes',30],['Make the visual',105],['Upload: title, description, thumbnail',30],['Cut two Shorts',45]];
+const TIERS=[['Fan funding',500,3000],['Ads, today\'s rule',1000,4000],['Ads, from 1 February 2027',1000,8000]];
+const PERM=[['q1','A clear yes to upload the song with your visual.'],['q2','If they use a distributor or label: they will add your channel to its YouTube allow list, so no claim hits your video.'],['q3','The links they want shown under the video.'],['q4','They know they can ask you to take the video down at any time.']];
+const SETUP=[['s1','Open a YouTube channel with your chosen name and set your handle.'],['s2','Turn on 2-Step Verification for the Google account. YouTube asks for it before ads.'],['s3','Verify your phone number when YouTube asks. It unlocks custom thumbnails and longer videos.'],['s4','Write the channel description: your promise, your weekly day, and a contact email for artists.'],['s5','Add a simple banner and picture. A big name on a flat colour is enough.'],['s6','Set uploads to "not made for kids" and save your description template as the default.'],['s7','Make one playlist for each kind of music you chose, and one for all episodes.'],['s8','Publish your first three episodes before you tell anyone about the channel.']];
+const PAY=[['y1','When YouTube emails you that you are eligible, apply in YouTube Studio under Earn.'],['y2','Link an AdSense account when asked. It is the account that pays you.'],['y3','In AdSense, open Manage tax info and submit the US tax form for creators outside the US (W-8BEN). Without it, Google can withhold more.'],['y4','Check the minimum balance AdSense needs before it pays out. Reports say about $100 equivalent.'],['y5','Keep a record of every payment. Income is taxable where you live, so ask a local tax adviser.']];
+const STEPT=['Pick your lane','Name it and make one promise','Design the weekly format','Get a written yes','Make your first five episodes','Set up the channel','Grow, and track the road to money','Get paid'];
+const ASK=[
+'Look at my taste (indie, pop, hip-hop and R&B) and suggest three narrower lanes that few channels cover. Give me an example artist type for each.',
+'Give me 15 more channel names for a weekly indie and hip-hop discovery channel. Short, easy to say in English. Tell me what to check before I pick one.',
+'Plan my four weekly hours for a weekly artist feature: what I do on which day, and what to cut if I fall behind.',
+'Rewrite my permission message in a friendlier tone, and make a shorter version for a direct message.',
+'Here are my first five artists and songs: (paste them). Write 10 title options and a Shorts hook for each.',
+'Write my channel description, a short bio and the banner text, using my promise line.',
+'Here are my numbers from YouTube Studio this week: (paste them). Tell me what is working and what to change next week.',
+'Make a one-page price list and a monthly-pack offer for artists I have featured, ready to send.'];
+
+const nm=()=>t(S.name)||'Your channel';
+const lanes=()=>S.genres.map(g=>GEN[g][1]);
+const laneTxt=()=>lanes().length?list(lanes()):'any style';
+const defPromise=()=>'One new independent artist every week: '+laneTxt()+', with a visual made for the song.';
+const handle=()=>'@'+(nm().toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,30)||'yourchannel');
+const ini=()=>nm().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('')||'?';
+const A=()=>t(S.ep.artist)||'the artist',So=()=>t(S.ep.song)||'the song',G=()=>GEN[S.ep.genre][1];
+const titles=()=>[`${A()} – ${So()} | ${G()} gem of the week`,`${So()}: the ${G()} song you will replay all week`,`You have not heard ${A()} yet. Start with "${So()}"`,`${A()} – ${So()} (lyric visual)`,`New ${G()} to know: ${A()}`];
+const desc=()=>`"${So()}" by ${A()}, with a new visual made for the song. Used with the artist's permission.\n\nListen to more from ${A()}: (add the links ${A()} gave you)\n\nOne new independent artist every week on ${nm()}. Subscribe so you do not miss the next one.\n\nVisual: ${nm()}`;
+const hooks=()=>[`"${So()}" in 20 seconds. Full song on the channel.`,`Wait for the chorus: ${A()}.`,`If you like ${G()}, you need ${A()}.`];
+const perm=()=>['Hi '+(t(S.ep.artist)||'there')+',','',`I run a small YouTube channel called ${nm()}, where I feature one independent artist every week. "${So()}" stayed with me and I would love to feature it.`,'','What I would do: make a new visual for the song, upload it with your name and the links you choose, and cut short clips for Shorts. You are welcome to use the visual on your own channels too.','','What I need from you, in writing:','1. A yes to upload "'+So()+'" with my visual.','2. If you use a distributor or label, please add my channel ('+handle()+') to its YouTube allow list, so the video does not get a copyright claim. This means you give up claim money from my channel, and it is your choice.','3. The links you want shown under the video.','','I never charge to feature an artist, and I will take the video down whenever you ask.',...(t(S.ep.link)?['','My work: '+t(S.ep.link)]:[]),'','Thank you for the music,',t(S.ep.me)].join('\n').trim();
+const eta=(need,have,pace)=>need<=have?0:pace>0?Math.ceil((need-have)/pace):Infinity;
+const tier=i=>{const [n,s,h]=TIERS[i],ms=eta(s,S.subs,S.dsubs),mh=eta(h,S.wh,S.dhrs);return{n,s,h,m:Math.max(ms,mh),lim:ms>mh?'subscribers':'watch hours',p:Math.min(S.subs/s,S.wh/h,1)*100}};
+const rows=(a,p,cnt)=>a.map((x,i)=>`<div class="ask"><div><p id="${p}${i}">${esc(x)}</p>${cnt?`<small>${x.length} characters${x.length>70?', a little long':''}</small>`:''}</div><button type="button" class="btn sm" data-copy="${p}${i}">Copy</button></div>`).join('');
+const ckl=(el,g,arr)=>{$(el).innerHTML=arr.map(([id,tx])=>`<label class="ck"><input type="checkbox" data-g="${g}" data-id="${id}"><span>${tx}</span></label>`).join('')};
+const pills=(el,k,o)=>{$(el).innerHTML=o.map(([v,l])=>`<button type="button" class="pill" data-k="${k}" data-v="${v}" aria-pressed="false">${l}</button>`).join('')};
+
+const IN=[['name','name','t'],['promise','promise','t'],['partist','ep.artist','t'],['psong','ep.song','t'],['pme','ep.me','t'],['plink','ep.link','t'],['subs','subs','n'],['wh','wh','n'],['dsubs','dsubs','n'],['dhrs','dhrs','n'],['have','have','n'],['views','views','n'],['share','share','n'],...[0,1,2,3,4].map(i=>['f'+i,'five.'+i+'.a','t'])];
+const sync=()=>{for(const [id,p] of IN){const el=$(id),v=String(get(p));if(el.value!==v&&document.activeElement!==el)el.value=v}
+document.querySelectorAll('input[data-g]').forEach(c=>{c.checked=!!S[c.dataset.g][c.dataset.id]})};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+
+const build=()=>{
+pills('gpills','genres',Object.entries(GEN).map(([k,v])=>[k,v[0]]));
+pills('lpills','lang',Object.entries(LANG).map(([k,v])=>[k,v[0]]));
+pills('epills','egenre',Object.entries(GEN).map(([k,v])=>[k,v[1]]));
+$('names').innerHTML=NAMES.map(n=>`<button type="button" class="pill" data-name="${n}" aria-pressed="false">${n}</button>`).join('');
+$('five').innerHTML=S.five.map((f,i)=>`<div class="fv"><input type="text" id="f${i}" placeholder="Artist ${i+1}" aria-label="Artist ${i+1}" autocomplete="off"><button type="button" class="pill" data-five="${i}"></button></div>`).join('');
+ckl('permck','perm',PERM);ckl('setupck','setup',SETUP);ckl('payck','pay',PAY);
+document.querySelectorAll('[data-ask]').forEach(el=>{const i=+el.dataset.ask;el.className='hand';el.innerHTML=`<small><b>Hand this step to me.</b> Copy the line and send it in our chat.</small><div class="ask"><p id="ask${i}">${esc(ASK[i])}</p><button type="button" class="btn sm" data-copy="ask${i}">Copy</button></div>`});
+};
+
+const draw=()=>{
+document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k,v=b.dataset.v;b.setAttribute('aria-pressed',k==='genres'?S.genres.includes(v):k==='lang'?S.lang===v:S.ep.genre===v)});
+document.querySelectorAll('[data-name]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.name===S.name));
+if(!S.pEdited)S.promise=defPromise();
+sync();
+const L=LANG[S.lang],pub=S.five.filter(f=>f.s===3).length;
+$('h').textContent=nm()+': one new artist, every week.';
+$('sub').textContent='A weekly '+laneTxt()+' channel for '+L[1]+', built around artists who say yes. It pays you first through visuals for artists, then fan funding and ads. Work through the eight steps. Each one saves as you go.';
+$('pban').textContent=laneTxt();$('pav').textContent=ini();$('pname').textContent=nm();$('phandle').textContent=handle();
+$('ppromise').textContent=S.promise;$('pstat').textContent='0 subscribers · '+pub+' of 5 first episodes published';
+$('th1').textContent=titles()[0];
+$('lane').textContent='Your lane: '+laneTxt()+', for '+L[1]+'.';$('lnote').textContent=L[2];
+$('handle').textContent=handle()+' (check it is free)';
+// step 3
+const tot=TB.reduce((n,x)=>n+x[1],0),cap=S.have*60;
+$('vhave').textContent=S.have+' hours';
+$('tb').innerHTML=TB.map(([l,m])=>`<div class="case"><span>${l}</span><b>${m} min</b><div class="fit"><i style="width:${m/tot*100}%"></i></div></div>`).join('');
+$('tmsg').textContent=tot<=cap?`The recipe takes ${(tot/60).toFixed(1)} hours. It fits your ${S.have} hours with ${cap-tot} minutes to spare.`:`The recipe takes ${(tot/60).toFixed(1)} hours, which is ${tot-cap} minutes more than you have. Cut to one Short, or make a simpler visual.`;
+// step 4 and 5
+$('pout').textContent=perm();
+$('titles').innerHTML=rows(titles(),'t',true);$('desc').textContent=desc();$('hooks').innerHTML=rows(hooks(),'h',false);
+document.querySelectorAll('[data-five]').forEach(b=>{const f=S.five[+b.dataset.five];b.textContent=ST[f.s];b.dataset.s=f.s});
+// step 7
+$('conv').textContent=fmt(S.dhrs)+' watch hours a month is about '+fmt(S.dhrs*12)+' full views of a 5-minute video.';
+$('tiers').innerHTML=TIERS.map((_,i)=>{const r=tier(i);return `<div class="case"><span><b>${r.n}</b> <small>${fmt(r.s)} subscribers and ${fmt(r.h)} watch hours</small></span><b>${r.m===0?'You qualify. Apply in YouTube Studio.':isFinite(r.m)?'about '+fmt(r.m)+(r.m===1?' month':' months')+', held back by '+r.lim:'Enter a monthly pace above zero'}</b><div class="fit${i===2?' red':''}"><i style="width:${r.p}%"></i></div></div>`}).join('');
+// step 8
+const mrows=[['Visuals for artists',1,'my estimate'],['Monthly packs',3,'my estimate'],['Fan funding',tier(0).m,'your pace'],['Ads',tier(2).m,'your pace']];
+$('mmap').innerHTML=mrows.map(([l,m,n],i)=>{const ok=isFinite(m),st=Math.min(m,48);return `<div class="mrow"><span><b>${l}</b><br><small>${ok?'from month '+m+' · '+n:'set your pace in step 7'}</small></span><div class="fit${i===3?' red':''}"><i style="margin-left:${ok?st/48*100:100}%;width:${ok?(48-st)/48*100:0}%"></i></div></div>`}).join('');
+const sh=S.share/100,lo=sh*4+(1-sh)*.2,hi=sh*8+(1-sh)*1.1;
+$('vviews').textContent=fmt(S.views);$('vshare').textContent=S.share+'%';
+$('adout').textContent=usd(S.views/1000*lo)+' to '+usd(S.views/1000*hi)+' a month';
+$('adgoal').textContent='To earn $500 a month at this mix you would need about '+V(500/hi*1000)+' to '+V(500/lo*1000)+' views a month.';
+// progress
+const done=Object.values(S.steps).filter(Boolean).length,nx=[1,2,3,4,5,6,7,8].find(i=>!S.steps[i]);
+$('prog').textContent=done+' of 8 steps done';$('progbar').style.width=done/8*100+'%';
+$('next').innerHTML=nx?`Next up: <a href="#s${nx}">Step ${nx}. ${STEPT[nx-1]}</a>`:'All eight steps done. Keep the weekly rhythm.';
+};
+
+const copy=async b=>{const node=$(b.dataset.copy),o=b.textContent;try{await navigator.clipboard.writeText(node.textContent);b.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(node);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected: now copy'}setTimeout(()=>{b.textContent=o},1800)};
+
+const bind=()=>{
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+const d=b.dataset;
+if(d.k){if(d.k==='genres')S.genres=S.genres.includes(d.v)?S.genres.filter(x=>x!==d.v):[...S.genres,d.v];else if(d.k==='lang')S.lang=d.v;else S.ep.genre=d.v;draw();save()}
+else if(d.name){S.name=d.name;draw();save()}
+else if(d.five!==undefined){const f=S.five[+d.five];f.s=(f.s+1)%4;draw();save()}
+else if(b.id==='prreset'){S.pEdited=false;draw();save()}
+else if(d.copy)copy(b)});
+document.addEventListener('change',e=>{const c=e.target.closest('input[data-g]');if(c){S[c.dataset.g][c.dataset.id]=c.checked;draw();save()}});
+for(const [id,p,ty] of IN)$(id).addEventListener('input',()=>{const el=$(id);set(p,ty==='n'?Math.max(0,parseFloat(el.value)||0):el.value);if(id==='promise')S.pEdited=true;draw();save()});
+window.claude?.hot?.snapshot?.(()=>S);
+};
+
+const start=d=>{let ls={};try{ls=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S={...D,...ls,...(d||{})};S.ep={...D.ep,...S.ep};
+S.five=Array.isArray(S.five)&&S.five.length===5?S.five:D.five;
+for(const g of ['steps','perm','setup','pay'])S[g]=S[g]||{};
+S.genres=Array.isArray(S.genres)?S.genres:D.genres;
+build();bind();draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
